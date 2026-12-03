@@ -8,6 +8,14 @@
     <artifactId>java-qk-parent</artifactId>
     <version>1.0-SNAPSHOT</version>
 
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>qk-common</module>
+        <module>qk-entity</module>
+        <module>qk-management</module>
+    </modules>
+
     <!-- 继承spring-boot -->
     <parent>
         <groupId>org.springframework.boot</groupId>
