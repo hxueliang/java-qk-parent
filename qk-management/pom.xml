@@ -23,5 +23,11 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
+
+        <!-- 导入qk-common -->
+        <dependency>
+            <groupId>com.hxl</groupId>
+            <artifactId>qk-common</artifactId>
+        </dependency>
     </dependencies>
 </project>

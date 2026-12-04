@@ -27,6 +27,7 @@
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <qk-common.version>1.0-SNAPSHOT</qk-common.version>
     </properties>
 
     <dependencies>
@@ -39,6 +40,12 @@
 
     <dependencyManagement>
         <dependencies>
+            <!-- 导入qk-common -->
+            <dependency>
+                <groupId>com.hxl</groupId>
+                <artifactId>qk-common</artifactId>
+                <version>${qk-common.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 </project>
