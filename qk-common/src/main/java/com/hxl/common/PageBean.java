@@ -11,6 +11,6 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PageBean {
-    private Integer total;
+    private Long total;
     private List row;
 }

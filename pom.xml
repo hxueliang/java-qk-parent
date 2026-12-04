@@ -27,7 +27,8 @@
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <qk-common.version>1.0-SNAPSHOT</qk-common.version>
+        <qk-parent.version>1.0-SNAPSHOT</qk-parent.version>
+        <mybatis-plus.version>3.5.18</mybatis-plus.version>
     </properties>
 
     <dependencies>
@@ -44,7 +45,29 @@
             <dependency>
                 <groupId>com.hxl</groupId>
                 <artifactId>qk-common</artifactId>
-                <version>${qk-common.version}</version>
+                <version>${qk-parent.version}</version>
+            </dependency>
+
+            <!-- 导入mybatis-plus -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+
+
+            <!-- 导入mybatis-plus-jsqlparser -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-jsqlparser</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+
+            <!-- 导入qk-entity -->
+            <dependency>
+                <groupId>com.hxl</groupId>
+                <artifactId>qk-entity</artifactId>
+                <version>${qk-parent.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

@@ -1,8 +1,28 @@
 package com.hxl.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.toolkit.ObjectUtils;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.hxl.common.PageBean;
+import com.hxl.mapper.DeptMapper;
+import com.hxl.pojo.Dept;
 import com.hxl.service.DeptService;
+import io.micrometer.common.util.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
 public class DeptServiceImpl implements DeptService {
+    @Autowired
+    private DeptMapper deptMapper;
+
+    @Override
+    public PageBean findByPageCondition(String name, Integer status, Integer page, Integer pageSize) {
+        Page p = new Page(page, pageSize);
+        LambdaQueryWrapper<Dept> wrapper = new LambdaQueryWrapper<>();
+        wrapper.like(StringUtils.isNotBlank(name), Dept::getName, name)
+                .eq(ObjectUtils.isNotEmpty(status), Dept::getStatus, status);
+        deptMapper.selectPage(p, wrapper);
+        return new PageBean(p.getTotal(), p.getRecords());
+    }
 }
