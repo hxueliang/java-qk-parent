@@ -15,6 +15,15 @@ public class DeptController {
     @Autowired
     private DeptService deptService;
 
+    /**
+     * 根据条件分页查询部门信息
+     *
+     * @param name     部门名称
+     * @param status   部门状态
+     * @param page     当前页码
+     * @param pageSize 每页大小
+     * @return 查询结果
+     */
     @GetMapping
     public Result findByPageCondition(
             String name,
