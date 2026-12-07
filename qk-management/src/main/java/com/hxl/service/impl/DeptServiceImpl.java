@@ -29,7 +29,7 @@ public class DeptServiceImpl implements DeptService {
     }
 
     @Override
-    public Integer deleteById(Integer id) {
+    public int deleteById(Integer id) {
         return deptMapper.deleteById(id);
     }
 
