@@ -25,4 +25,9 @@ public class DeptServiceImpl implements DeptService {
         deptMapper.selectPage(p, wrapper);
         return new PageBean(p.getTotal(), p.getRecords());
     }
+
+    @Override
+    public Integer deleteById(Integer id) {
+        return deptMapper.deleteById(id);
+    }
 }

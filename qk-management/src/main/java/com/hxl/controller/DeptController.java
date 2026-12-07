@@ -4,10 +4,7 @@ import com.hxl.common.PageBean;
 import com.hxl.common.Result;
 import com.hxl.service.DeptService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/depts")
@@ -34,5 +31,12 @@ public class DeptController {
         PageBean pb = deptService.findByPageCondition(name, status, page, pageSize);
 
         return pb != null ? Result.ok("查询成功", pb) : Result.error("查询失败");
+    }
+
+    @DeleteMapping("/{id}")
+    public Result deleteById(@PathVariable("id") Integer id) {
+        // http://localhost:8080/depts/1
+        int i = deptService.deleteById(id);
+        return i > 0 ? Result.ok("删除成功", id) : Result.error("删除失败");
     }
 }
