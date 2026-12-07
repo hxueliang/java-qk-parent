@@ -12,5 +12,5 @@ import java.util.List;
 @AllArgsConstructor
 public class PageBean {
     private Long total;
-    private List row;
+    private List rows;
 }
