@@ -9,4 +9,6 @@ public interface DeptService {
     int deleteById(Integer id);
 
     int add(Dept dept);
+
+    Dept findById(Integer id);
 }

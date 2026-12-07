@@ -40,4 +40,9 @@ public class DeptServiceImpl implements DeptService {
         dept.setUpdateTime(now);
         return deptMapper.insert(dept);
     }
+
+    @Override
+    public Dept findById(Integer id) {
+        return deptMapper.selectById(id);
+    }
 }
