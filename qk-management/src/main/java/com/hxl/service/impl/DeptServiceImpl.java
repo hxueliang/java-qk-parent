@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class DeptServiceImpl implements DeptService {
@@ -50,5 +51,10 @@ public class DeptServiceImpl implements DeptService {
     public int update(Dept dept) {
         dept.setUpdateTime(LocalDateTime.now());
         return deptMapper.updateById(dept);
+    }
+
+    @Override
+    public List<Dept> all() {
+        return deptMapper.selectList(null);
     }
 }

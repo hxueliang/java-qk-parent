@@ -7,6 +7,8 @@ import com.hxl.service.DeptService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/depts")
 public class DeptController {
@@ -84,5 +86,17 @@ public class DeptController {
         // http://localhost:8080/depts
         int update = deptService.update(dept);
         return update > 0 ? Result.ok("修改成功", dept) : Result.error("修改失败");
+    }
+
+    /**
+     * 查询所有部门列表
+     *
+     * @return 所有部门列表
+     */
+    @GetMapping("/list")
+    public Result all() {
+        // http://localhost:8080/depts/list
+        List<Dept> depts = deptService.all();
+        return depts != null ? Result.ok("查询成功", depts) : Result.error("查询失败");
     }
 }
