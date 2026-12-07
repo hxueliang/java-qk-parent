@@ -11,4 +11,6 @@ public interface DeptService {
     int add(Dept dept);
 
     Dept findById(Integer id);
+
+    int update(Dept dept);
 }

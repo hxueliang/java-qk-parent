@@ -72,4 +72,17 @@ public class DeptController {
         int add = deptService.add(dept);
         return add > 0 ? Result.ok("添加成功", dept) : Result.error("添加失败");
     }
+
+    /**
+     * 修改部门信息
+     *
+     * @param dept 部门信息
+     * @return 修改结果
+     */
+    @PutMapping
+    public Result update(@RequestBody Dept dept) {
+        // http://localhost:8080/depts
+        int update = deptService.update(dept);
+        return update > 0 ? Result.ok("修改成功", dept) : Result.error("修改失败");
+    }
 }
