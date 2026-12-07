@@ -11,6 +11,8 @@ import io.micrometer.common.util.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+
 @Service
 public class DeptServiceImpl implements DeptService {
     @Autowired
@@ -29,5 +31,13 @@ public class DeptServiceImpl implements DeptService {
     @Override
     public Integer deleteById(Integer id) {
         return deptMapper.deleteById(id);
+    }
+
+    @Override
+    public int add(Dept dept) {
+        LocalDateTime now = LocalDateTime.now();
+        dept.setCreateTime(now);
+        dept.setUpdateTime(now);
+        return deptMapper.insert(dept);
     }
 }
