@@ -2,6 +2,7 @@ package com.hxl.controller;
 
 import com.hxl.common.PageBean;
 import com.hxl.common.Result;
+import com.hxl.dto.DeptDTO;
 import com.hxl.pojo.Dept;
 import com.hxl.service.DeptService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,20 +19,13 @@ public class DeptController {
     /**
      * 根据条件分页查询部门列表
      *
-     * @param name     部门名称
-     * @param status   部门状态
-     * @param page     当前页码
-     * @param pageSize 每页大小
+     * @param deptDTO 部门查询条件
      * @return 查询结果
      */
     @GetMapping
-    public Result findByPageCondition(
-            String name,
-            Integer status,
-            @RequestParam(defaultValue = "1") Integer page,
-            @RequestParam(defaultValue = "10") Integer pageSize) {
+    public Result findByPageCondition(DeptDTO deptDTO) {
         // http://localhost:8080/depts?name=hxl&status=1&page=1&pageSize=10
-        PageBean pb = deptService.findByPageCondition(name, status, page, pageSize);
+        PageBean pb = deptService.findByPageCondition(deptDTO);
 
         return pb != null ? Result.ok("查询成功", pb) : Result.error("查询失败");
     }

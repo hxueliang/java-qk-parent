@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.ObjectUtils;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.hxl.common.PageBean;
+import com.hxl.dto.DeptDTO;
 import com.hxl.mapper.DeptMapper;
 import com.hxl.pojo.Dept;
 import com.hxl.service.DeptService;
@@ -20,11 +21,11 @@ public class DeptServiceImpl implements DeptService {
     private DeptMapper deptMapper;
 
     @Override
-    public PageBean findByPageCondition(String name, Integer status, Integer page, Integer pageSize) {
-        Page p = new Page(page, pageSize);
+    public PageBean findByPageCondition(DeptDTO deptDTO) {
+        Page p = new Page(deptDTO.getPage(), deptDTO.getPageSize());
         LambdaQueryWrapper<Dept> wrapper = new LambdaQueryWrapper<>();
-        wrapper.like(StringUtils.isNotBlank(name), Dept::getName, name)
-                .eq(ObjectUtils.isNotEmpty(status), Dept::getStatus, status);
+        wrapper.like(StringUtils.isNotBlank(deptDTO.getName()), Dept::getName, deptDTO.getName())
+                .eq(ObjectUtils.isNotEmpty(deptDTO.getStatus()), Dept::getStatus, deptDTO.getStatus());
         deptMapper.selectPage(p, wrapper);
         return new PageBean(p.getTotal(), p.getRecords());
     }
