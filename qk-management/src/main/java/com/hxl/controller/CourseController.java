@@ -73,4 +73,18 @@ public class CourseController {
         Course course = courseService.findById(id);
         return course != null ? Result.ok("查询成功", course) : Result.error("查询失败");
     }
+
+    /**
+     * 修改课程
+     *
+     * @param course 课程信息
+     * @return 修改结果
+     */
+    @PutMapping
+    public Result update(@RequestBody Course course) {
+        log.info("修改课程, 参数: {}", course);
+
+        int update = courseService.update(course);
+        return update > 0 ? Result.ok("修改成功", course) : Result.error("修改失败");
+    }
 }

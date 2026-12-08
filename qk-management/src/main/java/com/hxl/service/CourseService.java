@@ -14,4 +14,6 @@ public interface CourseService {
     int add(Course course);
 
     Course findById(Integer id);
+
+    int update(Course course);
 }

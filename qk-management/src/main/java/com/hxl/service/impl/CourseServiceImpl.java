@@ -48,5 +48,10 @@ public class CourseServiceImpl implements CourseService {
         return courseMapper.selectById(id);
     }
 
+    @Override
+    public int update(Course course) {
+        course.setUpdateTime(LocalDateTime.now());
+        return courseMapper.updateById(course);
+    }
 
 }
