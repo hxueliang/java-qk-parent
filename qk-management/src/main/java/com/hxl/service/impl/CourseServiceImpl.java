@@ -1,0 +1,30 @@
+package com.hxl.service.impl;
+
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.toolkit.ObjectUtils;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.hxl.common.PageBean;
+import com.hxl.dto.CourseDTO;
+import com.hxl.mapper.CourseMapper;
+import com.hxl.pojo.Course;
+import com.hxl.service.CourseService;
+import io.micrometer.common.util.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
+public class CourseServiceImpl implements CourseService {
+    @Autowired
+    private CourseMapper courseMapper;
+
+    @Override
+    public PageBean findByPageCondition(CourseDTO courseDTO) {
+        Page p = new Page(courseDTO.getPage(), courseDTO.getPageSize());
+        LambdaQueryWrapper<Course> wrapper = new LambdaQueryWrapper<>();
+        wrapper.like(StringUtils.isNotBlank(courseDTO.getName()), Course::getName, courseDTO.getName())
+                .eq(ObjectUtils.isNotEmpty(courseDTO.getSubject()), Course::getSubject, courseDTO.getSubject())
+                .eq(ObjectUtils.isNotEmpty(courseDTO.getTarget()), Course::getTarget, courseDTO.getTarget());
+        courseMapper.selectPage(p, wrapper);
+        return new PageBean(p.getTotal(), p.getRecords());
+    }
+}

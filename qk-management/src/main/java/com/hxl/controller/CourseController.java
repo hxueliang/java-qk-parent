@@ -1,0 +1,35 @@
+package com.hxl.controller;
+
+import com.hxl.common.PageBean;
+import com.hxl.common.Result;
+import com.hxl.dto.CourseDTO;
+import com.hxl.service.CourseService;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/courses")
+@Slf4j
+public class CourseController {
+    @Autowired
+    private CourseService courseService;
+
+    /**
+     * 分页查询课程列表
+     *
+     * @param courseDTO 课程查询条件
+     * @return 查询结果
+     */
+    @GetMapping
+    public Result findByPageCondition(CourseDTO courseDTO) {
+        log.info("分页查询课程列表, 参数: {}", courseDTO);
+
+        PageBean pb = courseService.findByPageCondition(courseDTO);
+        log.info("分页查询课程列表, 结果: {}", pb);
+
+        return pb != null ? Result.ok("查询成功", pb) : Result.error("查询失败");
+    }
+}
