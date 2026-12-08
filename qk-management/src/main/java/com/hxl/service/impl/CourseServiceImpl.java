@@ -43,5 +43,10 @@ public class CourseServiceImpl implements CourseService {
         return courseMapper.insert(course);
     }
 
+    @Override
+    public Course findById(Integer id) {
+        return courseMapper.selectById(id);
+    }
+
 
 }

@@ -59,4 +59,18 @@ public class CourseController {
         int add = courseService.add(course);
         return add > 0 ? Result.ok("添加成功", course) : Result.error("添加失败");
     }
+
+    /**
+     * 根据id查询课程
+     *
+     * @param id 课程id
+     * @return 课程
+     */
+    @GetMapping("/{id}")
+    public Result findById(@PathVariable("id") Integer id) {
+        log.info("根据id查询课程, 参数: {}", id);
+
+        Course course = courseService.findById(id);
+        return course != null ? Result.ok("查询成功", course) : Result.error("查询失败");
+    }
 }
