@@ -12,6 +12,8 @@ import io.micrometer.common.util.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+
 @Service
 public class CourseServiceImpl implements CourseService {
     @Autowired
@@ -32,4 +34,14 @@ public class CourseServiceImpl implements CourseService {
     public int deleteById(Integer id) {
         return courseMapper.deleteById(id);
     }
+
+    @Override
+    public int add(Course course) {
+        LocalDateTime now = LocalDateTime.now();
+        course.setCreateTime(now);
+        course.setUpdateTime(now);
+        return courseMapper.insert(course);
+    }
+
+
 }

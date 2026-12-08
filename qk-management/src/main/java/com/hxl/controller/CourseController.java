@@ -3,6 +3,7 @@ package com.hxl.controller;
 import com.hxl.common.PageBean;
 import com.hxl.common.Result;
 import com.hxl.dto.CourseDTO;
+import com.hxl.pojo.Course;
 import com.hxl.service.CourseService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -43,5 +44,19 @@ public class CourseController {
 
         int i = courseService.deleteById(id);
         return i > 0 ? Result.ok("删除成功", id) : Result.error("删除失败");
+    }
+
+    /**
+     * 添加课程
+     *
+     * @param course 课程信息
+     * @return 添加结果
+     */
+    @PostMapping
+    public Result add(@RequestBody Course course) {
+        log.info("添加课程, 参数: {}", course);
+
+        int add = courseService.add(course);
+        return add > 0 ? Result.ok("添加成功", course) : Result.error("添加失败");
     }
 }
