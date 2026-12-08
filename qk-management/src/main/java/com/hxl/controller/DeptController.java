@@ -50,7 +50,7 @@ public class DeptController {
     }
 
     /**
-     * 根据ID查询部门信息
+     * 根据ID删除部门信息
      *
      * @param id 部门id
      * @return 删除结果
@@ -58,7 +58,7 @@ public class DeptController {
     @DeleteMapping("/{id}")
     public Result deleteById(@PathVariable("id") Integer id) {
         // http://localhost:8080/depts/1
-        log.info("根据ID查询部门信息, 参数: {}", id);
+        log.info("根据ID删除部门信息, 参数: {}", id);
 
         int i = deptService.deleteById(id);
         return i > 0 ? Result.ok("删除成功", id) : Result.error("删除失败");
