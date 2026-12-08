@@ -13,6 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class CourseServiceImpl implements CourseService {
@@ -52,6 +53,11 @@ public class CourseServiceImpl implements CourseService {
     public int update(Course course) {
         course.setUpdateTime(LocalDateTime.now());
         return courseMapper.updateById(course);
+    }
+
+    @Override
+    public List<Course> all() {
+        return courseMapper.selectList(null);
     }
 
 }

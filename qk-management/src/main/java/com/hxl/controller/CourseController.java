@@ -9,6 +9,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/courses")
 @Slf4j
@@ -86,5 +88,18 @@ public class CourseController {
 
         int update = courseService.update(course);
         return update > 0 ? Result.ok("修改成功", course) : Result.error("修改失败");
+    }
+
+    /**
+     * 查询所有课程列表
+     *
+     * @return 课程列表
+     */
+    @GetMapping("/list")
+    public Result all() {
+        log.info("查询所有课程列表");
+
+        List<Course> courses = courseService.all();
+        return courses != null ? Result.ok("查询成功", courses) : Result.error("查询失败");
     }
 }
