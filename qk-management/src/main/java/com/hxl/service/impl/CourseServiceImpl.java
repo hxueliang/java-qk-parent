@@ -27,4 +27,9 @@ public class CourseServiceImpl implements CourseService {
         courseMapper.selectPage(p, wrapper);
         return new PageBean(p.getTotal(), p.getRecords());
     }
+
+    @Override
+    public int deleteById(Integer id) {
+        return courseMapper.deleteById(id);
+    }
 }

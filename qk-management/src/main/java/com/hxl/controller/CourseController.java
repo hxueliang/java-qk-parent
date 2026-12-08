@@ -6,9 +6,7 @@ import com.hxl.dto.CourseDTO;
 import com.hxl.service.CourseService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/courses")
@@ -31,5 +29,19 @@ public class CourseController {
         log.info("分页查询课程列表, 结果: {}", pb);
 
         return pb != null ? Result.ok("查询成功", pb) : Result.error("查询失败");
+    }
+
+    /**
+     * 根据ID删除课程信息
+     *
+     * @param id 课程id
+     * @return 删除结果
+     */
+    @DeleteMapping("/{id}")
+    public Result deleteById(@PathVariable("id") Integer id) {
+        log.info("根据ID删除课程信息, 参数: {}", id);
+
+        int i = courseService.deleteById(id);
+        return i > 0 ? Result.ok("删除成功", id) : Result.error("删除失败");
     }
 }

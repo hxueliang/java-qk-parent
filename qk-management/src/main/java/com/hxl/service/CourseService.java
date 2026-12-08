@@ -7,4 +7,6 @@ import org.springframework.stereotype.Service;
 @Service
 public interface CourseService {
     PageBean findByPageCondition(CourseDTO courseDTO);
+
+    int deleteById(Integer id);
 }
