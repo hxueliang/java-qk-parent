@@ -9,6 +9,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/roles")
 @Slf4j
@@ -89,5 +91,19 @@ public class RoleController {
         int i = roleService.update(role);
 
         return i > 0 ? Result.ok("更新成功", role) : Result.error("更新失败");
+    }
+
+    /**
+     * 查询所有角色列表
+     *
+     * @return 所有角色列表
+     */
+    @GetMapping("/list")
+    public Result all() {
+        log.info("查询所有角色列表");
+
+        List<Role> all = roleService.all();
+
+        return all != null ? Result.ok("查询成功", all) : Result.error("查询失败");
     }
 }

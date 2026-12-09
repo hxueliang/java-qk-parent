@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class RoleServiceImpl implements RoleService {
@@ -50,5 +51,10 @@ public class RoleServiceImpl implements RoleService {
     public int update(Role role) {
         role.setUpdateTime(LocalDateTime.now());
         return roleMapper.updateById(role);
+    }
+
+    @Override
+    public List<Role> all() {
+        return roleMapper.selectList(null);
     }
 }

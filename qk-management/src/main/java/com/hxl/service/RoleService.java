@@ -4,6 +4,8 @@ import com.hxl.common.PageBean;
 import com.hxl.dto.RoleDTO;
 import com.hxl.pojo.Role;
 
+import java.util.List;
+
 
 public interface RoleService {
     PageBean findByPageCondition(RoleDTO roleDTO);
@@ -15,4 +17,6 @@ public interface RoleService {
     Role findById(Integer id);
 
     int update(Role role);
+
+    List<Role> all();
 }
