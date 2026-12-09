@@ -9,6 +9,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
@@ -43,9 +44,9 @@ public class RoleController {
     public Result delete(@PathVariable("id") Integer id) {
         log.info("删除角色, 参数: {}", id);
 
-        int i = roleService.deleteById(id);
+        boolean flag = roleService.removeById(id);
 
-        return i > 0 ? Result.ok("删除成功", id) : Result.error("删除失败");
+        return flag ? Result.ok("删除成功", id) : Result.error("删除失败");
     }
 
     /**
@@ -57,10 +58,12 @@ public class RoleController {
     @PostMapping
     public Result add(@RequestBody Role role) {
         log.info("添加角色, 参数: {}", role);
+        role.setCreateTime(LocalDateTime.now());
+        role.setUpdateTime(LocalDateTime.now());
 
-        int i = roleService.add(role);
+        boolean flag = roleService.saveOrUpdate(role);
 
-        return i > 0 ? Result.ok("添加成功", role) : Result.error("添加失败");
+        return flag ? Result.ok("添加成功", role) : Result.error("添加失败");
     }
 
     /**
@@ -73,7 +76,7 @@ public class RoleController {
     public Result findById(@PathVariable("id") Integer id) {
         log.info("根据id查询角色, 参数: {}", id);
 
-        Role role = roleService.findById(id);
+        Role role = roleService.getById(id);
 
         return role != null ? Result.ok("查询成功", role) : Result.error("查询失败");
     }
@@ -88,9 +91,9 @@ public class RoleController {
     public Result update(@RequestBody Role role) {
         log.info("更新角色, 参数: {}", role);
 
-        int i = roleService.update(role);
+        boolean flag = roleService.saveOrUpdate(role);
 
-        return i > 0 ? Result.ok("更新成功", role) : Result.error("更新失败");
+        return flag ? Result.ok("更新成功", role) : Result.error("更新失败");
     }
 
     /**
@@ -102,7 +105,7 @@ public class RoleController {
     public Result all() {
         log.info("查询所有角色列表");
 
-        List<Role> all = roleService.all();
+        List<Role> all = roleService.list();
 
         return all != null ? Result.ok("查询成功", all) : Result.error("查询失败");
     }
