@@ -1,17 +1,17 @@
 -- 创建数据库qk
 create
-database qk;
+    database qk;
 use
-qk;
+    qk;
 
 -- 部门表
 create table dept
 (
     id          int unsigned primary key auto_increment comment '部门id，主键',
-    name        varchar(10) not null unique comment '部门名称',
+    name        varchar(10)      not null unique comment '部门名称',
     status      tinyint unsigned not null default 1 comment '状态：0-停用，1-正常',
-    create_time datetime    not null comment '创建时间',
-    update_time datetime    not null comment '修改时间'
+    create_time datetime         not null comment '创建时间',
+    update_time datetime         not null comment '修改时间'
 ) comment '部门信息表';
 
 -- 插入部门数据
@@ -32,12 +32,12 @@ create table course
 (
     id          int unsigned primary key auto_increment comment '课程id, 主键',
     subject     tinyint unsigned not null comment '课程学科，1:AI智能应用开发(Java), 2:AI大模型开发(Python)，3:AI鸿蒙开发，4:AI大数据，5:AI嵌入式，6:AI测试，7:AI运维',
-    name        varchar(20) not null comment '课程名称',
-    price       int unsigned not null comment '课程价格（元）',
+    name        varchar(20)      not null comment '课程名称',
+    price       int unsigned     not null comment '课程价格（元）',
     target      tinyint unsigned not null comment '适用人群, 1:小白学员, 2:初级程序员, 3:中级程序员',
     description varchar(100) comment '课程介绍',
-    create_time datetime    not null comment '创建时间',
-    update_time datetime    not null comment '修改时间'
+    create_time datetime         not null comment '创建时间',
+    update_time datetime         not null comment '修改时间'
 ) comment '课程表';
 
 -- 插入课程数据
@@ -64,3 +64,22 @@ VALUES (1, 1, 'Java核心与AI开发基础', 28, 1, 'Java核心与AI开发基础
        (13, 1, '微服务智能项目集', 3899, 2, '微服务智能项目集', '2025-06-22 14:44:06', '2025-06-22 14:44:06'),
        (14, 1, 'AI智能体项目-天机AI助理', 4999, 2, 'AI智能体项目-天机AI助理', '2025-06-22 14:44:31',
         '2025-06-22 14:44:31');
+
+-- 角色表
+CREATE TABLE `role`
+(
+    `id`          int unsigned primary key AUTO_INCREMENT COMMENT '角色id, 主键',
+    `name`        varchar(10) NOT NULL unique COMMENT '角色名称',
+    `label`       varchar(20) NOT NULL unique COMMENT '角色标识',
+    `remark`      varchar(50) DEFAULT NULL COMMENT '备注',
+    `create_time` datetime    NOT NULL COMMENT '创建时间',
+    `update_time` datetime    NOT NULL COMMENT '修改时间'
+) COMMENT ='角色表';
+
+-- 插入角色数据
+INSERT INTO `role` (`id`, `name`, `label`, `remark`, `create_time`, `update_time`)
+VALUES (1, '管理员', 'admin', '管理员, 用于管理整个系统数据', '2025-05-09 19:47:28', '2025-05-09 19:47:28'),
+       (2, '线索专员', 'clue_operator', '线索专员', '2025-05-09 19:48:00', '2025-05-09 19:48:00'),
+       (3, '商机专员', 'business_operator', '商机专员', '2025-05-09 20:03:04', '2025-05-09 20:03:04'),
+       (4, '普通用户', 'common_user', '普通公司员工', '2025-06-21 15:25:30', '2025-08-06 21:36:23'),
+       (9, '测试角色', 'role_test', '测试角色', '2025-08-06 21:35:30', '2025-08-06 21:35:41');
