@@ -60,4 +60,19 @@ public class RoleController {
 
         return i > 0 ? Result.ok("添加成功", role) : Result.error("添加失败");
     }
+
+    /**
+     * 根据id查询角色
+     *
+     * @param id 角色id
+     * @return 查询结果
+     */
+    @GetMapping("/{id}")
+    public Result findById(@PathVariable("id") Integer id) {
+        log.info("根据id查询角色, 参数: {}", id);
+
+        Role role = roleService.findById(id);
+
+        return role != null ? Result.ok("查询成功", role) : Result.error("查询失败");
+    }
 }

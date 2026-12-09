@@ -11,4 +11,6 @@ public interface RoleService {
     int deleteById(Integer id);
 
     int add(Role role);
+
+    Role findById(Integer id);
 }
