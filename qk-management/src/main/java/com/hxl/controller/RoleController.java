@@ -6,9 +6,7 @@ import com.hxl.dto.RoleDTO;
 import com.hxl.service.RoleService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/roles")
@@ -30,5 +28,20 @@ public class RoleController {
         PageBean pb = roleService.findByPageCondition(roleDTO);
 
         return pb != null ? Result.ok("查询成功", pb) : Result.error("查询失败");
+    }
+
+    /**
+     * 删除角色
+     *
+     * @param id 角色id
+     * @return 删除结果
+     */
+    @DeleteMapping("/{id}")
+    public Result delete(@PathVariable("id") Integer id) {
+        log.info("删除角色, 参数: {}", id);
+
+        int i = roleService.deleteById(id);
+
+        return i > 0 ? Result.ok("删除成功", id) : Result.error("删除失败");
     }
 }

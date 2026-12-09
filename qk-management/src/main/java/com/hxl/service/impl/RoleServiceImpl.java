@@ -25,4 +25,9 @@ public class RoleServiceImpl implements RoleService {
         roleMapper.selectPage(p, wrapper);
         return new PageBean(p.getTotal(), p.getRecords());
     }
+
+    @Override
+    public int deleteById(Integer id) {
+        return roleMapper.deleteById(id);
+    }
 }
