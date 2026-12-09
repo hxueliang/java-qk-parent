@@ -3,6 +3,7 @@ package com.hxl.controller;
 import com.hxl.common.PageBean;
 import com.hxl.common.Result;
 import com.hxl.dto.RoleDTO;
+import com.hxl.pojo.Role;
 import com.hxl.service.RoleService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -43,5 +44,20 @@ public class RoleController {
         int i = roleService.deleteById(id);
 
         return i > 0 ? Result.ok("删除成功", id) : Result.error("删除失败");
+    }
+
+    /**
+     * 添加角色
+     *
+     * @param role 角色对象
+     * @return 添加结果
+     */
+    @PostMapping
+    public Result add(@RequestBody Role role) {
+        log.info("添加角色, 参数: {}", role);
+
+        int i = roleService.add(role);
+
+        return i > 0 ? Result.ok("添加成功", role) : Result.error("添加失败");
     }
 }

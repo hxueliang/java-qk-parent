@@ -11,6 +11,8 @@ import io.micrometer.common.util.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+
 @Service
 public class RoleServiceImpl implements RoleService {
     @Autowired
@@ -29,5 +31,13 @@ public class RoleServiceImpl implements RoleService {
     @Override
     public int deleteById(Integer id) {
         return roleMapper.deleteById(id);
+    }
+
+    @Override
+    public int add(Role role) {
+        LocalDateTime now = LocalDateTime.now();
+        role.setCreateTime(now);
+        role.setUpdateTime(now);
+        return roleMapper.insert(role);
     }
 }
