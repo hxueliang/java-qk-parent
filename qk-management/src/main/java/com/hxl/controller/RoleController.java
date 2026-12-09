@@ -9,7 +9,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
@@ -58,8 +57,6 @@ public class RoleController {
     @PostMapping
     public Result add(@RequestBody Role role) {
         log.info("添加角色, 参数: {}", role);
-        role.setCreateTime(LocalDateTime.now());
-        role.setUpdateTime(LocalDateTime.now());
 
         boolean flag = roleService.saveOrUpdate(role);
 
