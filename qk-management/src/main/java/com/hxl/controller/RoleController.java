@@ -75,4 +75,19 @@ public class RoleController {
 
         return role != null ? Result.ok("查询成功", role) : Result.error("查询失败");
     }
+
+    /**
+     * 更新角色
+     *
+     * @param role 角色对象
+     * @return 更新结果
+     */
+    @PutMapping
+    public Result update(@RequestBody Role role) {
+        log.info("更新角色, 参数: {}", role);
+
+        int i = roleService.update(role);
+
+        return i > 0 ? Result.ok("更新成功", role) : Result.error("更新失败");
+    }
 }

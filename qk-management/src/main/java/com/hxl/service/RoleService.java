@@ -13,4 +13,6 @@ public interface RoleService {
     int add(Role role);
 
     Role findById(Integer id);
+
+    int update(Role role);
 }

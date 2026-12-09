@@ -45,4 +45,10 @@ public class RoleServiceImpl implements RoleService {
     public Role findById(Integer id) {
         return roleMapper.selectById(id);
     }
+
+    @Override
+    public int update(Role role) {
+        role.setUpdateTime(LocalDateTime.now());
+        return roleMapper.updateById(role);
+    }
 }
