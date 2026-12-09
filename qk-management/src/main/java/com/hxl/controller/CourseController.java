@@ -102,4 +102,18 @@ public class CourseController {
         List<Course> courses = courseService.all();
         return courses != null ? Result.ok("查询成功", courses) : Result.error("查询失败");
     }
+
+    /**
+     * 根据科目查询课程
+     *
+     * @param subject 科目
+     * @return 课程
+     */
+    @GetMapping("/subject/{subject}")
+    public Result findBySubject(@PathVariable("subject") Integer subject) {
+        log.info("根据科目查询课程, 参数: {}", subject);
+
+        List<Course> courses = courseService.findBySubject(subject);
+        return courses != null ? Result.ok("查询成功", courses) : Result.error("查询失败");
+    }
 }

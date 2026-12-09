@@ -60,4 +60,11 @@ public class CourseServiceImpl implements CourseService {
         return courseMapper.selectList(null);
     }
 
+    @Override
+    public List<Course> findBySubject(Integer subject) {
+        LambdaQueryWrapper<Course> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(ObjectUtils.isNotEmpty(subject), Course::getSubject, subject);
+        return courseMapper.selectList(wrapper);
+    }
+
 }

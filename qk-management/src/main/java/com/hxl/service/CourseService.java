@@ -20,4 +20,6 @@ public interface CourseService {
     int update(Course course);
 
     List<Course> all();
+
+    List<Course> findBySubject(Integer subject);
 }
