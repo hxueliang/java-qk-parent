@@ -1,6 +1,8 @@
 package com.hxl.service.impl;
 
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.toolkit.ObjectUtils;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.hxl.common.PageBean;
@@ -34,5 +36,13 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     @Override
     public List<User> findByRoleLabel(String roleLabel) {
         return getBaseMapper().findByRoleLabel(roleLabel);
+    }
+
+    @Override
+    public List<User> findByDeptId(Integer deptId) {
+        LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(ObjectUtils.isNotEmpty(deptId), User::getDeptId, deptId);
+
+        return getBaseMapper().selectList(wrapper);
     }
 }

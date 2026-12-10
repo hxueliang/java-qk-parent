@@ -107,4 +107,19 @@ public class UserController {
 
         return list != null ? Result.ok("查询成功", list) : Result.error("查询失败");
     }
+
+    /**
+     * 根据部门id查询用户
+     *
+     * @param deptId 部门id
+     * @return 查询结果
+     */
+    @GetMapping("/dept/{deptId}")
+    public Result findByDeptId(@PathVariable Integer deptId) {
+        log.info("根据部门id查询用户, 参数: {}", deptId);
+
+        List<User> list = userService.findByDeptId(deptId);
+
+        return list != null ? Result.ok("查询成功", list) : Result.error("查询失败");
+    }
 }

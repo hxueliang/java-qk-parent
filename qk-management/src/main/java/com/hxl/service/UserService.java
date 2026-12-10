@@ -13,4 +13,6 @@ public interface UserService extends IService<User> {
     void add(User user);
 
     List<User> findByRoleLabel(String roleLabel);
+
+    List<User> findByDeptId(Integer deptId);
 }
