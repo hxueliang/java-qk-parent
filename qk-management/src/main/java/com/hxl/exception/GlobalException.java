@@ -11,6 +11,6 @@ public class GlobalException {
     @ExceptionHandler(Exception.class)
     public Result handleException(Exception e) {
         log.error("GlobalException-handleException", e);
-        return Result.error("亲，服务器正忙呢~~");
+        return Result.error(e.getMessage());
     }
 }

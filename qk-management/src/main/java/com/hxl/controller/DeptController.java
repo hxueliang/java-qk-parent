@@ -61,7 +61,7 @@ public class DeptController {
         log.info("根据ID删除部门信息, 参数: {}", id);
 
         int i = deptService.deleteById(id);
-        return i > 0 ? Result.ok("删除成功", id) : Result.error("删除失败");
+        return Result.ok("删除成功", null); // 只要不报错，就认为是成功
     }
 
     /**

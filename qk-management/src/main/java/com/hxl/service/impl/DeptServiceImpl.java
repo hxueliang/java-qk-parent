@@ -7,7 +7,9 @@ import com.hxl.common.PageBean;
 import com.hxl.dto.DeptDTO;
 import com.hxl.mapper.DeptMapper;
 import com.hxl.pojo.Dept;
+import com.hxl.pojo.User;
 import com.hxl.service.DeptService;
+import com.hxl.service.UserService;
 import io.micrometer.common.util.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -19,6 +21,9 @@ import java.util.List;
 public class DeptServiceImpl implements DeptService {
     @Autowired
     private DeptMapper deptMapper;
+
+    @Autowired
+    private UserService userService;
 
     @Override
     public PageBean findByPageCondition(DeptDTO deptDTO) {
@@ -32,6 +37,13 @@ public class DeptServiceImpl implements DeptService {
 
     @Override
     public int deleteById(Integer id) {
+        LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(User::getDeptId, id);
+        long count = userService.count(wrapper);
+        if (count > 0) {
+            throw new RuntimeException("该部门下存在员工，无法删除");
+        }
+
         return deptMapper.deleteById(id);
     }
 
