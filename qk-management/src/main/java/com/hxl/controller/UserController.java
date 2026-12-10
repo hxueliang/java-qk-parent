@@ -6,9 +6,9 @@ import com.hxl.dto.UserDTO;
 import com.hxl.service.UserService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Arrays;
 
 @RestController
 @RequestMapping("/users")
@@ -30,5 +30,20 @@ public class UserController {
         PageBean pb = userService.findByPageCondition(userDTO);
 
         return pb != null ? Result.ok("查询成功", pb) : Result.error("查询失败");
+    }
+
+    /**
+     * 根据ids删除用户
+     *
+     * @param ids 用户id，多个用逗号分隔
+     * @return 删除结果
+     */
+    @DeleteMapping("/{ids}")
+    public Result deleteByIds(@PathVariable("ids") String ids) {
+        log.info("根据ids删除用户, 参数: {}", ids);
+
+        userService.removeByIds(Arrays.asList(ids.split(",")));
+
+        return Result.ok("删除成功", null);
     }
 }
