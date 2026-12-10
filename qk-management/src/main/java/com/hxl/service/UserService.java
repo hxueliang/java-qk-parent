@@ -8,5 +8,4 @@ import com.hxl.pojo.User;
 public interface UserService extends IService<User> {
     PageBean findByPageCondition(UserDTO userDTO);
 
-    int findByPageConditionCount(UserDTO userDTO);
 }

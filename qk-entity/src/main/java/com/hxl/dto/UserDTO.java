@@ -14,5 +14,4 @@ public class UserDTO {
     private Integer deptId; // 部门id
     private Integer page; // 页码
     private Integer pageSize; // 页大小
-    private Integer start; // 开始
 }
