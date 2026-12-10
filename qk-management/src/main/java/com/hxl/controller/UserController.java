@@ -62,4 +62,18 @@ public class UserController {
 
         return Result.ok("添加成功", null);
     }
+
+    /**
+     * 根据id查询用户详情
+     *
+     * @param id 用户id
+     * @return 用户详情
+     */
+    @GetMapping("/{id}")
+    public Result findById(@PathVariable("id") Integer id) {
+        log.info("根据id查询用户详情, 参数: {}", id);
+
+        User user = userService.getById(id);
+        return user != null ? Result.ok("查询成功", user) : Result.error("查询失败");
+    }
 }
