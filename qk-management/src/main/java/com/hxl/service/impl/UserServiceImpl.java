@@ -8,6 +8,7 @@ import com.hxl.mapper.UserMapper;
 import com.hxl.pojo.User;
 import com.hxl.service.UserService;
 import org.springframework.stereotype.Service;
+import org.springframework.util.DigestUtils;
 
 @Service
 public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements UserService {
@@ -22,7 +23,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
     @Override
     public void add(User user) {
-        user.setPassword(user.getUsername() + "_mock");
+        String asHex = DigestUtils.md5DigestAsHex((user.getUsername() + "_mock").getBytes());
+        user.setPassword(asHex);
         saveOrUpdate(user);
     }
 }
