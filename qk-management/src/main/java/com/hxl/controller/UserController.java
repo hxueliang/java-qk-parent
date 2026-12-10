@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Arrays;
+import java.util.List;
 
 @RestController
 @RequestMapping("/users")
@@ -75,5 +76,20 @@ public class UserController {
 
         User user = userService.getById(id);
         return user != null ? Result.ok("查询成功", user) : Result.error("查询失败");
+    }
+
+
+    /**
+     * 查询所有用户
+     *
+     * @return 所有用户
+     */
+    @GetMapping("/list")
+    public Result all() {
+        log.info("查询所有用户");
+
+        List<User> list = userService.list();
+
+        return list != null ? Result.ok("查询成功", list) : Result.error("查询失败");
     }
 }
