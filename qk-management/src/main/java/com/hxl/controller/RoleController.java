@@ -43,9 +43,9 @@ public class RoleController {
     public Result delete(@PathVariable("id") Integer id) {
         log.info("删除角色, 参数: {}", id);
 
-        boolean flag = roleService.removeById(id);
+        roleService.deleteById(id);
 
-        return flag ? Result.ok("删除成功", id) : Result.error("删除失败");
+        return Result.ok("删除成功", null);
     }
 
     /**

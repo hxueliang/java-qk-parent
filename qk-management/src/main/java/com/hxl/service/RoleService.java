@@ -8,4 +8,6 @@ import com.hxl.pojo.Role;
 
 public interface RoleService extends IService<Role> {
     PageBean findByPageCondition(RoleDTO roleDTO);
+
+    int deleteById(Integer id);
 }
