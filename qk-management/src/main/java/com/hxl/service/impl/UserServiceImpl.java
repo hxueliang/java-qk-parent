@@ -19,4 +19,10 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
         return pb;
     }
+
+    @Override
+    public void add(User user) {
+        user.setPassword(user.getUsername() + "_mock");
+        saveOrUpdate(user);
+    }
 }

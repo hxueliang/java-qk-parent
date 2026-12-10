@@ -3,6 +3,7 @@ package com.hxl.controller;
 import com.hxl.common.PageBean;
 import com.hxl.common.Result;
 import com.hxl.dto.UserDTO;
+import com.hxl.pojo.User;
 import com.hxl.service.UserService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -45,5 +46,20 @@ public class UserController {
         userService.removeByIds(Arrays.asList(ids.split(",")));
 
         return Result.ok("删除成功", null);
+    }
+
+    /**
+     * 添加用户
+     *
+     * @param user 用户对象
+     * @return 添加结果
+     */
+    @PostMapping
+    public Result add(@RequestBody User user) {
+        log.info("添加用户, 参数: {}", user);
+
+        userService.add(user);
+
+        return Result.ok("添加成功", null);
     }
 }

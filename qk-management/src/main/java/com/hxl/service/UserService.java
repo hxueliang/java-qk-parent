@@ -8,4 +8,5 @@ import com.hxl.pojo.User;
 public interface UserService extends IService<User> {
     PageBean findByPageCondition(UserDTO userDTO);
 
+    void add(User user);
 }
