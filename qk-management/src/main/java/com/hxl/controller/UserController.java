@@ -92,4 +92,19 @@ public class UserController {
 
         return list != null ? Result.ok("查询成功", list) : Result.error("查询失败");
     }
+
+    /**
+     * 根据角色查询用户
+     *
+     * @param roleLabel 角色标签
+     * @return 查询结果
+     */
+    @GetMapping("/role/{roleLabel}")
+    public Result findByRoleLabel(@PathVariable String roleLabel) {
+        log.info("根据角色查询用户");
+
+        List<User> list = userService.findByRoleLabel(roleLabel);
+
+        return list != null ? Result.ok("查询成功", list) : Result.error("查询失败");
+    }
 }

@@ -1,5 +1,6 @@
 package com.hxl.service.impl;
 
+
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.hxl.common.PageBean;
@@ -9,6 +10,8 @@ import com.hxl.pojo.User;
 import com.hxl.service.UserService;
 import org.springframework.stereotype.Service;
 import org.springframework.util.DigestUtils;
+
+import java.util.List;
 
 @Service
 public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements UserService {
@@ -26,5 +29,10 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         String asHex = DigestUtils.md5DigestAsHex((user.getUsername() + "_mock").getBytes());
         user.setPassword(asHex);
         saveOrUpdate(user);
+    }
+
+    @Override
+    public List<User> findByRoleLabel(String roleLabel) {
+        return getBaseMapper().findByRoleLabel(roleLabel);
     }
 }

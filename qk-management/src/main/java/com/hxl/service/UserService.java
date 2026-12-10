@@ -5,8 +5,12 @@ import com.hxl.common.PageBean;
 import com.hxl.dto.UserDTO;
 import com.hxl.pojo.User;
 
+import java.util.List;
+
 public interface UserService extends IService<User> {
     PageBean findByPageCondition(UserDTO userDTO);
 
     void add(User user);
+
+    List<User> findByRoleLabel(String roleLabel);
 }

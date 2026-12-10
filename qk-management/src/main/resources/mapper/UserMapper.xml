@@ -23,4 +23,18 @@
             </if>
         </where>
     </select>
+
+    <select id="findByRoleLabel" resultType="com.hxl.pojo.User">
+        <!--
+        select *
+        from user
+        where role_id = (select id
+                         from role
+                         where label = #{roleLabel})
+        -->
+        select user.*
+        from user
+        left join role on role.id = user.role_id
+        where label = #{roleLabel}
+    </select>
 </mapper>
