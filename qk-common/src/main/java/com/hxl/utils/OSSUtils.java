@@ -6,14 +6,13 @@ import com.aliyun.oss.common.auth.EnvironmentVariableCredentialsProvider;
 import com.aliyun.oss.common.comm.SignVersion;
 import com.aliyun.oss.model.PutObjectRequest;
 import com.aliyun.oss.model.PutObjectResult;
+import org.springframework.web.multipart.MultipartFile;
 
-import java.io.File;
-import java.io.FileInputStream;
 import java.util.UUID;
 
 public class OSSUtils {
 
-    public static void main(String[] args) throws Exception {
+    public static String upload(MultipartFile file) throws Exception {
         // Endpoint以华东1（杭州）为例，其它Region请按实际情况填写。
         String endpoint = "https://oss-cn-beijing.aliyuncs.com";
         // 从环境变量中获取访问凭证。运行本代码示例之前，请确保已设置环境变量OSS_ACCESS_KEY_ID和OSS_ACCESS_KEY_SECRET。
@@ -23,8 +22,7 @@ public class OSSUtils {
         // 填写PutObjectRequest的key，即Object完整名称。完整名称不能包含Bucket名称，例如exampledir/exampleobject.txt。
         // String objectName = "exampledir/exampleobject.txt";
         String uuid = UUID.randomUUID().toString();
-        File file = new File("/Users/xlh/Documents/图/图标.jpeg");
-        String objectName = uuid + "_" + file.getName();
+        String objectName = uuid + "_" + file.getOriginalFilename();
         // 填写Bucket所在地域。以华东1（杭州）为例，Region填写为cn-hangzhou。
         String region = "cn-beijing";
 
@@ -41,7 +39,7 @@ public class OSSUtils {
 
         try {
             // 创建PutObjectRequest对象。
-            PutObjectRequest putObjectRequest = new PutObjectRequest(bucketName, objectName, new FileInputStream(file));
+            PutObjectRequest putObjectRequest = new PutObjectRequest(bucketName, objectName, file.getInputStream());
 
             // 如果需要上传时设置存储类型和访问权限，请参考以下示例代码。
             // ObjectMetadata metadata = new ObjectMetadata();
@@ -51,6 +49,9 @@ public class OSSUtils {
 
             // 上传字符串。
             PutObjectResult result = ossClient.putObject(putObjectRequest);
+
+            String protocol = "https://";
+            return protocol + bucketName + "." + endpoint.substring(protocol.length()) + "/" + objectName;
         } catch (OSSException oe) {
             System.out.println("Caught an OSSException, which means your request made it to OSS, "
                     + "but was rejected with an error response for some reason.");
@@ -68,5 +69,6 @@ public class OSSUtils {
                 ossClient.shutdown();
             }
         }
+        return null;
     }
 }   
