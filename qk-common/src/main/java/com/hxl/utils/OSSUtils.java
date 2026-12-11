@@ -6,25 +6,34 @@ import com.aliyun.oss.common.auth.EnvironmentVariableCredentialsProvider;
 import com.aliyun.oss.common.comm.SignVersion;
 import com.aliyun.oss.model.PutObjectRequest;
 import com.aliyun.oss.model.PutObjectResult;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.UUID;
 
+@Component
 public class OSSUtils {
+    @Value("${ali.oss.endpoint}")
+    private String endpoint;
+    @Value("${ali.oss.bucketName}")
+    private String bucketName;
+    @Value("${ali.oss.region}")
+    private String region;
 
-    public static String upload(MultipartFile file) throws Exception {
+    public String upload(MultipartFile file) throws Exception {
         // Endpoint以华东1（杭州）为例，其它Region请按实际情况填写。
-        String endpoint = "https://oss-cn-beijing.aliyuncs.com";
+        // String endpoint = "https://oss-cn-beijing.aliyuncs.com";
         // 从环境变量中获取访问凭证。运行本代码示例之前，请确保已设置环境变量OSS_ACCESS_KEY_ID和OSS_ACCESS_KEY_SECRET。
         EnvironmentVariableCredentialsProvider credentialsProvider = CredentialsProviderFactory.newEnvironmentVariableCredentialsProvider();
         // 填写Bucket名称，例如examplebucket。
-        String bucketName = "ai-update";
+        // String bucketName = "ai-update";
         // 填写PutObjectRequest的key，即Object完整名称。完整名称不能包含Bucket名称，例如exampledir/exampleobject.txt。
         // String objectName = "exampledir/exampleobject.txt";
         String uuid = UUID.randomUUID().toString();
         String objectName = uuid + "_" + file.getOriginalFilename();
         // 填写Bucket所在地域。以华东1（杭州）为例，Region填写为cn-hangzhou。
-        String region = "cn-beijing";
+        // String region = "cn-beijing";
 
         // 创建OSSClient实例。
         // 当OSSClient实例不再使用时，调用shutdown方法以释放资源。

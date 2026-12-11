@@ -17,3 +17,10 @@ mybatis-plus:
     db-config:
       id-type: auto # 设置统一的id生成策略
   mapper-locations: classpath*:/mapper/**/*.xml
+
+# OSS配置参数
+ali:
+  oss:
+    endpoint: https://oss-cn-beijing.aliyuncs.com
+    bucketName: ai-update
+    region: cn-beijing
