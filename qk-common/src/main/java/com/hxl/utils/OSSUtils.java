@@ -6,7 +6,7 @@ import com.aliyun.oss.common.auth.EnvironmentVariableCredentialsProvider;
 import com.aliyun.oss.common.comm.SignVersion;
 import com.aliyun.oss.model.PutObjectRequest;
 import com.aliyun.oss.model.PutObjectResult;
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -14,14 +14,13 @@ import java.util.UUID;
 
 @Component
 public class OSSUtils {
-    @Value("${ali.oss.endpoint}")
-    private String endpoint;
-    @Value("${ali.oss.bucketName}")
-    private String bucketName;
-    @Value("${ali.oss.region}")
-    private String region;
+    @Autowired
+    private AliProperties aliProperties;
 
     public String upload(MultipartFile file) throws Exception {
+        String endpoint = aliProperties.getEndpoint();
+        String bucketName = aliProperties.getBucketName();
+        String region = aliProperties.getRegion();
         // Endpoint以华东1（杭州）为例，其它Region请按实际情况填写。
         // String endpoint = "https://oss-cn-beijing.aliyuncs.com";
         // 从环境变量中获取访问凭证。运行本代码示例之前，请确保已设置环境变量OSS_ACCESS_KEY_ID和OSS_ACCESS_KEY_SECRET。
