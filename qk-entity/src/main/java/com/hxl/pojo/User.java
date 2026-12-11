@@ -3,7 +3,6 @@ package com.hxl.pojo;
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -16,7 +15,7 @@ import java.time.LocalDateTime;
 public class User {
     private Integer id; // 用户id
     private String username; // 用户名
-    @JsonIgnore // 响应类屏蔽该字段
+    // @JsonIgnore // 响应类屏蔽该字段
     private String password; // 密码
     private String name; // 姓名
     private String phone; // 手机

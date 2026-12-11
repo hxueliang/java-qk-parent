@@ -21,6 +21,10 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     public PageBean findByPageCondition(UserDTO userDTO) {
         Page<User> p = new Page<>(userDTO.getPage(), userDTO.getPageSize());
         getBaseMapper().findByPageCondition(p, userDTO);
+
+        // 密码置空
+        p.getRecords().forEach(user -> user.setPassword(null));
+
         PageBean pb = new PageBean(p.getTotal(), p.getRecords());
 
         return pb;
