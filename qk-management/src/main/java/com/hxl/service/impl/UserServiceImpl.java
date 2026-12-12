@@ -8,16 +8,15 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.hxl.common.PageBean;
 import com.hxl.dto.UserDTO;
+import com.hxl.mapper.RoleMapper;
 import com.hxl.mapper.UserMapper;
 import com.hxl.pojo.Role;
 import com.hxl.pojo.User;
-import com.hxl.service.RoleService;
 import com.hxl.service.UserService;
 import com.hxl.vo.LoginVO;
 import io.micrometer.common.util.StringUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import org.springframework.util.DigestUtils;
 
@@ -26,9 +25,12 @@ import java.util.List;
 @Service
 @Slf4j
 public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements UserService {
+    // @Autowired
+    // @Lazy // 临时处理 UserServiceImpl 和 RoleServiceImpl 双向依赖环的问题
+    // private RoleService roleService;
+
     @Autowired
-    @Lazy // 临时处理 UserServiceImpl 和 RoleServiceImpl 双向依赖环的问题
-    private RoleService roleService;
+    private RoleMapper roleMapper;
 
     @Override
     public LoginVO login(User loginUser) {
@@ -64,7 +66,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         }
 
         // 获取RoleLabel
-        Role role = roleService.getById(dbUser.getRoleId());
+        Role role = roleMapper.selectById(dbUser.getRoleId());
 
         LoginVO loginVO = LoginVO.builder()
                 .id(dbUser.getId())
