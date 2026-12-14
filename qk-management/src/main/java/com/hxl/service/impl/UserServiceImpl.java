@@ -3,14 +3,12 @@ package com.hxl.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.ObjectUtils;
-import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.hxl.common.PageBean;
 import com.hxl.dto.UserDTO;
 import com.hxl.mapper.RoleMapper;
 import com.hxl.mapper.UserMapper;
-import com.hxl.pojo.Role;
 import com.hxl.pojo.User;
 import com.hxl.service.UserService;
 import com.hxl.vo.LoginVO;
@@ -45,7 +43,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         }
 
         // 用户不存在
-        User dbUser = getOne(Wrappers.lambdaQuery(User.class).eq(User::getUsername, loginUser.getUsername()));
+        // User dbUser = getOne(Wrappers.lambdaQuery(User.class).eq(User::getUsername, loginUser.getUsername()));
+        User dbUser = getBaseMapper().findByUsername(loginUser.getUsername());
         if (dbUser == null) {
             throw new RuntimeException("用户不存在~");
         }
@@ -66,14 +65,14 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         }
 
         // 获取RoleLabel
-        Role role = roleMapper.selectById(dbUser.getRoleId());
+        // Role role = roleMapper.selectById(dbUser.getRoleId());
 
         LoginVO loginVO = LoginVO.builder()
                 .id(dbUser.getId())
                 .username(dbUser.getUsername())
                 .name(dbUser.getName())
                 .image(dbUser.getImage())
-                .roleLabel(role.getLabel())
+                .roleLabel(dbUser.getRoleLabel())
                 .build();
 
         return loginVO;

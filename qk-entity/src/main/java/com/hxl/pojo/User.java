@@ -36,4 +36,6 @@ public class User {
     private String deptName; // 部门名称
     @TableField(exist = false)
     private String roleName; // 角色名称
+    @TableField(exist = false)
+    private String roleLabel; // 角色标签
 }

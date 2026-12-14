@@ -13,4 +13,6 @@ public interface UserMapper extends BaseMapper<User> {
     Page<User> findByPageCondition(Page<User> page, UserDTO userDTO);
 
     List<User> findByRoleLabel(String roleLabel);
+
+    User findByUsername(String username);
 }

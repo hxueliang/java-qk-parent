@@ -37,4 +37,13 @@
         left join role on role.id = user.role_id
         where label = #{roleLabel}
     </select>
+
+    <select id="findByUsername" resultType="com.hxl.pojo.User">
+        select user.*, role.label roleLabel
+        from user
+        left join role on role.id = user.role_id
+        <where>
+            username = #{username}
+        </where>
+    </select>
 </mapper>
