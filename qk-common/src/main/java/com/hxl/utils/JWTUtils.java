@@ -1,5 +1,6 @@
 package com.hxl.utils;
 
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import org.springframework.beans.factory.annotation.Value;
@@ -37,5 +38,15 @@ public class JWTUtils {
 
         System.out.println(token);
         return token;
+    }
+
+    public Map<String, Object> parseToken(String token) {
+        Claims body = Jwts.parser()
+                .setSigningKey(secret.getBytes())
+                .parseClaimsJws(token)
+                .getBody();
+
+        System.out.println(body);
+        return body;
     }
 }
