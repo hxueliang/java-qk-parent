@@ -24,3 +24,7 @@ ali:
     endpoint: https://oss-cn-beijing.aliyuncs.com
     bucketName: ai-update
     region: cn-beijing
+
+# JWT配置
+jwt:
+  secret: hxl

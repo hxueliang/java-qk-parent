@@ -11,6 +11,7 @@ import com.hxl.mapper.RoleMapper;
 import com.hxl.mapper.UserMapper;
 import com.hxl.pojo.User;
 import com.hxl.service.UserService;
+import com.hxl.utils.JWTUtils;
 import com.hxl.vo.LoginVO;
 import io.micrometer.common.util.StringUtils;
 import lombok.extern.slf4j.Slf4j;
@@ -18,7 +19,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.DigestUtils;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 @Slf4j
@@ -29,6 +32,9 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
     @Autowired
     private RoleMapper roleMapper;
+
+    @Autowired
+    private JWTUtils jwtUtils;
 
     @Override
     public LoginVO login(User loginUser) {
@@ -67,12 +73,18 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         // 获取RoleLabel
         // Role role = roleMapper.selectById(dbUser.getRoleId());
 
+        // 获取token
+        Map<String, Object> claims = new HashMap<>();
+        claims.put("id", dbUser.getId());
+        claims.put("name", dbUser.getName());
+        String token = jwtUtils.createToken(claims);
+
         LoginVO loginVO = LoginVO.builder()
                 .id(dbUser.getId())
                 .username(dbUser.getUsername())
                 .name(dbUser.getName())
                 .image(dbUser.getImage())
-                .roleLabel(dbUser.getRoleLabel())
+                .token(token)
                 .build();
 
         return loginVO;
