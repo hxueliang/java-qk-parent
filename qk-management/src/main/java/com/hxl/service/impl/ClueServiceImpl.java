@@ -7,7 +7,9 @@ import com.hxl.common.PageBean;
 import com.hxl.dto.ClueDTO;
 import com.hxl.mapper.ClueMapper;
 import com.hxl.pojo.Clue;
+import com.hxl.pojo.ClueTrackRecord;
 import com.hxl.service.ClueService;
+import com.hxl.service.ClueTrackRecordService;
 import io.micrometer.common.util.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -53,5 +55,27 @@ public class ClueServiceImpl extends ServiceImpl<ClueMapper, Clue> implements Cl
     @Override
     public Clue findById(Integer id) {
         return clueMapper.findById(id);
+    }
+
+    @Autowired
+    private ClueTrackRecordService clueTrackRecordService;
+
+    @Override
+    public void follow(Clue clue) {
+        // 更新线索
+        clue.setStatus(3);
+        saveOrUpdate(clue);
+
+        // 添加跟进记录
+        ClueTrackRecord ctr = ClueTrackRecord.builder()
+                .clueId(clue.getId())
+                .userId(clue.getUserId()) // 待定
+                .subject(clue.getSubject())
+                .level(clue.getLevel())
+                .record(clue.getRecord())
+                .nextTime(clue.getNextTime())
+                .type(1)
+                .build();
+        clueTrackRecordService.save(ctr);
     }
 }

@@ -13,4 +13,6 @@ public interface ClueService extends IService<Clue> {
     void assign(Integer clueId, Integer userId);
 
     Clue findById(Integer id);
+
+    void follow(Clue clue);
 }

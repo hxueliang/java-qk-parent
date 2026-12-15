@@ -38,4 +38,6 @@ public class User {
     private String roleName; // 角色名称
     @TableField(exist = false)
     private String roleLabel; // 角色标签
+    @TableField(exist = false)
+    private String record; // 跟进记录
 }

@@ -2,6 +2,7 @@ package com.hxl.pojo;
 
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -26,6 +27,7 @@ public class Clue {
     private Integer status; // 线索状态，1:待分配, 2:待跟进, 3:跟进中, 4:伪线索, 5:转为商机
     private Integer subject; // 意向学科，1:AI智能应用开发(Java), 2:AI大模型开发(Python)，3:AI鸿蒙开发，4:AI大数据，5:AI嵌入式，6:AI测试，7:AI运维
     private Integer level; // 意向等级，1:近期学习、2:打算学习(考虑中)、3:进行了解、4:打酱油
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
     private LocalDateTime nextTime; // 下次跟进时间
     @TableField(fill = FieldFill.INSERT)
     private LocalDateTime createTime; // 创建时间
@@ -35,4 +37,6 @@ public class Clue {
     private String assignName; // 归属人名称
     @TableField(exist = false)
     private List<ClueTrackRecord> trackRecords; // 跟进记录
+    @TableField(exist = false)
+    private String record; // 跟进记录
 }

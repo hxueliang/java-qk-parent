@@ -72,4 +72,19 @@ public class ClueController {
 
         return Result.ok("查询成功", clue);
     }
+
+    /**
+     * 跟进线索
+     *
+     * @param clue 线索对象
+     * @return 操作结果
+     */
+    @PutMapping
+    public Result follow(@RequestBody Clue clue) {
+        log.info("跟进线索, 参数: {}", clue);
+
+        clueService.follow(clue);
+
+        return Result.ok("跟进成功");
+    }
 }
