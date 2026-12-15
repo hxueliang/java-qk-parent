@@ -29,6 +29,10 @@ public class Result {
         return new Result(1, "操作成功", data);
     }
 
+    public static Result ok(String msg) {
+        return new Result(1, msg, null);
+    }
+
     public static Result ok(String msg, Object data) {
         return new Result(1, msg, data);
     }

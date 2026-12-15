@@ -1,5 +1,6 @@
 package com.hxl.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.hxl.common.PageBean;
@@ -7,6 +8,7 @@ import com.hxl.dto.ClueDTO;
 import com.hxl.mapper.ClueMapper;
 import com.hxl.pojo.Clue;
 import com.hxl.service.ClueService;
+import io.micrometer.common.util.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -21,5 +23,18 @@ public class ClueServiceImpl extends ServiceImpl<ClueMapper, Clue> implements Cl
 
         clueMapper.findByPageCondition(p, clueDTO);
         return new PageBean(p.getTotal(), p.getRecords());
+    }
+
+    @Override
+    public void add(Clue clue) {
+        if (StringUtils.isBlank(clue.getPhone())) {
+            throw new RuntimeException("请输入手机号");
+        }
+
+        if (clueMapper.exists(new LambdaQueryWrapper<Clue>().eq(Clue::getPhone, clue.getPhone()))) {
+            throw new RuntimeException("该手机号已存在");
+        }
+
+        clueMapper.insert(clue);
     }
 }

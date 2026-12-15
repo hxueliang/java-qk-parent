@@ -3,12 +3,11 @@ package com.hxl.controller;
 import com.hxl.common.PageBean;
 import com.hxl.common.Result;
 import com.hxl.dto.ClueDTO;
+import com.hxl.pojo.Clue;
 import com.hxl.service.ClueService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/clues")
@@ -29,5 +28,20 @@ public class ClueController {
 
         PageBean pb = clueService.findByPageCondition(clueDTO);
         return Result.ok("查询成功", pb);
+    }
+
+    /**
+     * 添加线索
+     *
+     * @param clue 线索对象
+     * @return 添加结果
+     */
+    @PostMapping
+    public Result add(@RequestBody Clue clue) {
+        log.info("添加线索, 参数: {}", clue);
+
+        clueService.add(clue);
+
+        return Result.ok("添加成功");
     }
 }

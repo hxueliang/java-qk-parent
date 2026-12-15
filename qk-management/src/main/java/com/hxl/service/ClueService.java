@@ -7,4 +7,6 @@ import com.hxl.pojo.Clue;
 
 public interface ClueService extends IService<Clue> {
     PageBean findByPageCondition(ClueDTO clueDTO);
+
+    void add(Clue clue);
 }
