@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.spring.service.IService;
 import com.hxl.common.PageBean;
 import com.hxl.dto.ClueDTO;
 import com.hxl.pojo.Clue;
+import org.springframework.transaction.annotation.Transactional;
 
 public interface ClueService extends IService<Clue> {
     PageBean findByPageCondition(ClueDTO clueDTO);
@@ -14,5 +15,6 @@ public interface ClueService extends IService<Clue> {
 
     Clue findById(Integer id);
 
+    @Transactional(rollbackFor = Exception.class)
     void follow(Clue clue);
 }

@@ -66,6 +66,8 @@ public class ClueServiceImpl extends ServiceImpl<ClueMapper, Clue> implements Cl
         clue.setStatus(3);
         saveOrUpdate(clue);
 
+        // int i = 1 / 0;
+
         // 添加跟进记录
         ClueTrackRecord ctr = ClueTrackRecord.builder()
                 .clueId(clue.getId())
