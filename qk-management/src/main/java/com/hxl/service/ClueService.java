@@ -9,4 +9,6 @@ public interface ClueService extends IService<Clue> {
     PageBean findByPageCondition(ClueDTO clueDTO);
 
     void add(Clue clue);
+
+    void assign(Integer clueId, Integer userId);
 }

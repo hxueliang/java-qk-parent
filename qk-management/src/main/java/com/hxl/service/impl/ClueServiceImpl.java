@@ -37,4 +37,16 @@ public class ClueServiceImpl extends ServiceImpl<ClueMapper, Clue> implements Cl
 
         clueMapper.insert(clue);
     }
+
+    @Override
+    public void assign(Integer clueId, Integer userId) {
+        // 1.查询线索是否存在
+        Clue clue = getById(clueId);
+        // 2.更新线索所有者
+        clue.setUserId(userId);
+        // 3.更新线索状态为待跟进
+        clue.setStatus(2);
+        // 4.更新线索
+        saveOrUpdate(clue);
+    }
 }

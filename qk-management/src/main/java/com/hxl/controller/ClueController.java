@@ -44,4 +44,20 @@ public class ClueController {
 
         return Result.ok("添加成功");
     }
+
+    /**
+     * 分配线索
+     *
+     * @param clueId 线索ID
+     * @param userId 用户ID
+     * @return 操作结果
+     */
+    @PutMapping("/assign/{clueId}/{userId}")
+    public Result assign(@PathVariable Integer clueId, @PathVariable Integer userId) {
+        log.info("分配, 参数: {}", clueId, userId);
+
+        clueService.assign(clueId, userId);
+
+        return Result.ok("分配成功");
+    }
 }
