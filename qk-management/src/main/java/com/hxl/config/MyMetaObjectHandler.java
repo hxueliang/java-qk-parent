@@ -20,20 +20,25 @@ public class MyMetaObjectHandler implements MetaObjectHandler {
         // this.strictInsertFill(metaObject, "updateTime", LocalDateTime.class, LocalDateTime.now());
 
         // 方式二：常用，不管前端是否设置值，都会使用我们设置的值来填充
-        if (metaObject.hasGetter("createTime") && metaObject.hasGetter("createTime")) {
-            metaObject.setValue("createTime", LocalDateTime.now());
-        }
-        if (metaObject.hasGetter("updateTime") && metaObject.hasGetter("updateTime")) {
-            metaObject.setValue("updateTime", LocalDateTime.now());
-        }
+        // if (metaObject.hasGetter("createTime") && metaObject.hasGetter("createTime")) {
+        //     metaObject.setValue("createTime", LocalDateTime.now());
+        // }
+        // if (metaObject.hasGetter("updateTime") && metaObject.hasGetter("updateTime")) {
+        //     metaObject.setValue("updateTime", LocalDateTime.now());
+        // }
+
+        // 方式三：常用，简化方式二的if写法
+        this.setFieldValByName("createTime", LocalDateTime.now(), metaObject);
+        this.setFieldValByName("updateTime", LocalDateTime.now(), metaObject);
     }
 
     @Override
     public void updateFill(MetaObject metaObject) {
         log.info("开始更新填充...");
         // this.strictUpdateFill(metaObject, "updateTime", LocalDateTime.class, LocalDateTime.now());
-        if (metaObject.hasGetter("updateTime") && metaObject.hasGetter("updateTime")) {
-            metaObject.setValue("updateTime", LocalDateTime.now());
-        }
+        // if (metaObject.hasGetter("updateTime") && metaObject.hasGetter("updateTime")) {
+        //     metaObject.setValue("updateTime", LocalDateTime.now());
+        // }
+        this.setFieldValByName("updateTime", LocalDateTime.now(), metaObject);
     }
 }
