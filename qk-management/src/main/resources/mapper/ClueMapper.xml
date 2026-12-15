@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hxl.mapper.ClueMapper">
+    <select id="findByPageCondition" resultType="com.hxl.pojo.Clue">
+        select clue.*, user.name as assignName
+        from clue
+        left join user on clue.user_id = user.id
+        <where>
+            <if test="clueDTO.clueId != null">
+                clue.id = #{clueDTO.clueId}
+            </if>
+            <if test="clueDTO.phone != null and clueDTO.phone != ''">
+                and clue.phone like concat('%', #{clueDTO.phone}, '%')
+            </if>
+            <if test="clueDTO.status != null">
+                and clue.status = #{clueDTO.status}
+            </if>
+            <if test="clueDTO.channel != null">
+                and clue.channel = #{clueDTO.channel}
+            </if>
+            <if test="clueDTO.assignName != null and clueDTO.assignName != ''">
+                and user.name like concat('%', #{clueDTO.assignName}, '%')
+            </if>
+        </where>
+        order by clue.update_time desc
+    </select>
+</mapper>

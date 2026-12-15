@@ -153,3 +153,72 @@ VALUES (1, 'zhangsan', '4e7bdb88640b376ac6646b8f1ecfb558', '张三', '1380013800
        (16, 'kuangyetian', '5e3c47c0d266439d7ce704972c92086a', '旷野天', '13689281921', 'kuangyetian@163.com', 1, 1, 9,
         7, 'https://web2025-test.oss-cn-beijing.aliyuncs.com/5d1f8e0f-2227-4469-8c90-7a02867fbe70.png',
         '新入职的技术员旷野天', '2025-06-27 19:38:34', '2025-07-14 18:13:45');
+
+-- 线索表
+CREATE TABLE clue
+(
+    id          int unsigned PRIMARY KEY AUTO_INCREMENT COMMENT '线索ID, 主键',
+    phone       char(11)         NOT NULL UNIQUE COMMENT '手机号',
+    channel     tinyint unsigned NOT NULL COMMENT '渠道来源，1:线上活动, 2:推广介绍',
+    activity_id int unsigned COMMENT '活动信息，关联活动的ID',
+    name        varchar(20) COMMENT '客户姓名',
+    gender      tinyint unsigned COMMENT '性别，1:男, 2:女',
+    age         tinyint unsigned COMMENT '年龄',
+    wechat      varchar(50) COMMENT '微信号',
+    qq          varchar(20) COMMENT 'QQ号',
+    user_id     int unsigned COMMENT '归属人ID，关联用户ID',
+    status      tinyint unsigned NOT NULL DEFAULT '1' COMMENT '线索状态，1:待分配, 2:待跟进, 3:跟进中, 4:伪线索, 5:转为商机',
+    subject     tinyint unsigned COMMENT '意向学科，1:AI智能应用开发(Java), 2:AI大模型开发(Python)，3:AI鸿蒙开发，4:AI大数据，5:AI嵌入式，6:AI测试，7:AI运维',
+    level       tinyint unsigned COMMENT '意向等级, 1:近期学习、2:打算学习(考虑中)、3:进行了解、4:打酱油',
+    next_time   datetime COMMENT '下次跟进时间',
+    create_time datetime         not null comment '创建时间',
+    update_time datetime         not null comment '修改时间'
+) COMMENT '线索表';
+
+-- 插入线索数据
+INSERT INTO clue (id, phone, channel, activity_id, name, gender, age, wechat, qq, user_id, status, subject, level,
+                  next_time, create_time, update_time)
+VALUES (1, '14700000001', 2, 3, '张思', 1, 23, 'wx2324342323', '3434343423', 2, 3, NULL, NULL, '2025-06-25 10:00:00',
+        '2025-05-24 17:13:50', '2025-06-21 15:11:34'),
+       (2, '13589890912', 1, 2, '李久阶', 1, 22, 'wx28392839', '2323232323', NULL, 1, 1, NULL, NULL,
+        '2025-05-24 17:16:03', '2025-06-21 15:08:16'),
+       (3, '13909120913', 2, 3, '李迪', 1, 22, 'wx17327323', '2456754323', NULL, 1, 1, NULL, NULL,
+        '2025-05-28 11:54:02', '2025-07-20 18:08:18'),
+       (4, '13688889991', 1, 2, '钱四', 1, 21, 'wxdjjd92922', '2345643236', NULL, 1, 1, NULL, NULL,
+        '2025-05-28 14:16:55', '2025-06-10 21:15:03'),
+       (5, '15509091231', 1, 4, '欧斯卡', 2, 22, 'wx283232423', '23456789657', NULL, 1, NULL, NULL, NULL,
+        '2025-05-28 19:41:46', '2025-05-29 09:48:05'),
+       (6, '17709092901', 1, 10, '奚梦', 1, 22, 'jsdhfsf2324', '3456789432', NULL, 1, 1, NULL, NULL,
+        '2025-05-28 19:44:15', '2025-06-10 21:04:18'),
+       (7, '13589898881', 2, 11, '伊斯科', 1, 19, 'wx8943895345', '34343232536', NULL, 1, 2, NULL, NULL,
+        '2025-05-28 19:45:06', '2025-06-09 14:42:38'),
+       (8, '13511110000', 2, 13, '齐欧式', 1, 30, 'wxqi299232', '2435676543', NULL, 1, 2, NULL, NULL,
+        '2025-05-29 10:45:07', '2025-06-22 14:52:08'),
+       (9, '13511110001', 1, 2, '李秋菊', 2, 22, 'liqiuju23874', '234567865', NULL, 1, 1, NULL, NULL,
+        '2025-05-29 10:47:22', '2025-06-22 14:51:37'),
+       (10, '13398980102', 1, 2, '张岱', 1, 22, 'wx13728785434', '234567543', NULL, 1, 1, NULL, NULL,
+        '2025-06-16 15:31:22', '2025-07-20 20:59:46'),
+       (11, '15508761231', 1, 1, '卫丹', 2, 24, 'wxweidan1212', '8450313640', NULL, 1, NULL, NULL, NULL,
+        '2025-07-16 18:46:10', '2025-07-20 15:47:32'),
+       (12, '17792098192', 2, 3, '张吉', 1, 21, 'wx289483544', '245676856', NULL, 1, NULL, NULL, NULL,
+        '2025-07-20 15:17:56', '2025-07-20 15:43:56');
+
+-- 线索跟进记录表
+CREATE TABLE clue_track_record
+(
+    id           int unsigned PRIMARY KEY AUTO_INCREMENT COMMENT '跟进记录ID, 主键',
+    clue_id      int unsigned NOT NULL COMMENT '线索ID，关联线索ID',
+    user_id      int unsigned NOT NULL COMMENT '跟进人ID，关联用户ID',
+    subject      tinyint unsigned COMMENT '意向学科，1:AI智能应用开发(Java), 2:AI大模型开发(Python)，3:AI鸿蒙开发，4:AI大数据，5:AI嵌入式，6:AI测试，7:AI运维',
+    level        tinyint unsigned COMMENT '意向等级, 1:近期学习、2:打算学习(考虑中)、3:进行了解、4:打酱油',
+    record       varchar(100) COMMENT '跟进记录',
+    next_time    datetime COMMENT '下次跟进时间',
+    type         tinyint unsigned COMMENT '跟进类型, 1:正常跟进、0:伪线索',
+    false_reason tinyint unsigned COMMENT '伪线索原因, 1:空号、2:停机、3:竞品、4:无法联系、5:其他',
+    create_time  datetime     not null comment '创建时间'
+) COMMENT '线索跟进记录表';
+
+-- 插入线索跟进记录数据
+INSERT INTO clue_track_record (id, clue_id, user_id, subject, level, record, next_time, type, false_reason, create_time)
+VALUES (1, 1, 2, 1, 1, '无', '2025-05-29 10:00:00', 1, NULL, '2025-05-29 10:25:00'),
+       (2, 1, 2, 1, 1, '有意向,目前大三', '2025-05-30 10:00:00', 1, NULL, '2025-05-29 10:25:00');
