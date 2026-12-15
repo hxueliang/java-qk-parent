@@ -26,4 +26,52 @@
         </where>
         order by clue.update_time desc
     </select>
+
+    <!--
+    如果查询的多表之间有一对多 或者一多一的关系, 并且查询A表以及B表的所有数据, 此时必须使用多表的动态标签完成
+    步骤:
+        1.将resultType 修改成resultMap
+        2.定义<ResultMap>标签配置特殊列的映射关系
+        3.如何配置
+            通过<id>标签设置实体类的主键和表的主键列对应关系, 而且主键必须需要设置
+            通过<result>标签设置普通列实体类和表的列对应关系
+            如果列重复了, 没有标注的话, 默认从左开始匹配
+            如果列名和属性名保持一致, 则可以添加autoMapping="true"简化映射的填写
+        4.对特殊配置一对多或者一对一
+            一旦后表的内容和前表的内容冲突了, 我们必须手动映射!!!否则默认将前表的数据设置给后表的实体类对象!!!!!!!!!!!!!
+            一对多:
+                <collection>
+                     ofType: 配置集合内部的数据类型
+                     autoMapping: 自动映射
+    -->
+    <resultMap id="clue_clueTrackRecord_rm" type="com.hxl.pojo.Clue" autoMapping="true">
+        <id property="id" column="id"/>
+        <collection
+                property="trackRecords"
+                ofType="com.hxl.pojo.ClueTrackRecord"
+                autoMapping="true"
+        >
+            <id property="id" column="ctr_id"></id>
+            <result property="userId" column="ctr_user_id"></result>
+            <result property="subject" column="ctr_subject"></result>
+            <result property="level" column="ctr_level"></result>
+            <result property="nextTime" column="ctr_next_time"></result>
+            <result property="createTime" column="ctr_create_time"></result>
+        </collection>
+    </resultMap>
+    <select id="findById" resultMap="clue_clueTrackRecord_rm">
+        select clue.*,
+               ctr.*,
+               user.name       assign_name,
+               ctr.id          ctr_id,
+               ctr.user_id     ctr_user_id,
+               ctr.subject     ctr_subject,
+               ctr.level       ctr_level,
+               ctr.next_time   ctr_next_time,
+               ctr.create_time ctr_create_time
+        from clue
+                 left join clue_track_record ctr on ctr.clue_id = clue.id
+                 left join user on ctr.user_id = user.id
+        where clue.id = #{id}
+    </select>
 </mapper>

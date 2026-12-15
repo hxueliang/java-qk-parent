@@ -9,4 +9,6 @@ import org.apache.ibatis.annotations.Mapper;
 @Mapper
 public interface ClueMapper extends BaseMapper<Clue> {
     Page<Clue> findByPageCondition(Page<Clue> page, ClueDTO clueDTO);
+
+    Clue findById(Integer id);
 }

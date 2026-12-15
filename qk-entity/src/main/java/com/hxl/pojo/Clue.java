@@ -7,6 +7,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -32,4 +33,6 @@ public class Clue {
     private LocalDateTime updateTime; // 修改时间
     @TableField(exist = false)
     private String assignName; // 归属人名称
+    @TableField(exist = false)
+    private List<ClueTrackRecord> trackRecords; // 跟进记录
 }

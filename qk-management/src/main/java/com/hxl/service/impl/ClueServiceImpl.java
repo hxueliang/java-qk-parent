@@ -49,4 +49,9 @@ public class ClueServiceImpl extends ServiceImpl<ClueMapper, Clue> implements Cl
         // 4.更新线索
         saveOrUpdate(clue);
     }
+
+    @Override
+    public Clue findById(Integer id) {
+        return clueMapper.findById(id);
+    }
 }

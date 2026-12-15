@@ -60,4 +60,16 @@ public class ClueController {
 
         return Result.ok("分配成功");
     }
+
+    /**
+     * 根据ID查询线索
+     */
+    @GetMapping("/{id}")
+    public Result findById(@PathVariable Integer id) {
+        log.info("根据ID查询线索, 参数: {}", id);
+
+        Clue clue = clueService.findById(id);
+
+        return Result.ok("查询成功", clue);
+    }
 }
