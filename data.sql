@@ -222,3 +222,40 @@ CREATE TABLE clue_track_record
 INSERT INTO clue_track_record (id, clue_id, user_id, subject, level, record, next_time, type, false_reason, create_time)
 VALUES (1, 1, 2, 1, 1, '无', '2025-05-29 10:00:00', 1, NULL, '2025-05-29 10:25:00'),
        (2, 1, 2, 1, 1, '有意向,目前大三', '2025-05-30 10:00:00', 1, NULL, '2025-05-29 10:25:00');
+
+-- 商机表
+create table business
+(
+    id          int unsigned     not null primary key auto_increment comment '线索id, 主键',
+    name        varchar(20) comment '客户姓名',
+    phone       char(11)         not null unique comment '手机号',
+    gender      tinyint unsigned comment '性别，1:男, 2:女',
+    age         tinyint unsigned comment '年龄',
+    wechat      varchar(30) comment '微信号',
+    qq          varchar(15) comment 'qq号',
+    subject     tinyint unsigned comment '意向学科，1:ai智能应用开发(java), 2:ai大模型开发(python)，3:ai鸿蒙开发，4:ai大数据，5:ai嵌入式，6:ai测试，7:ai运维',
+    course_id   int unsigned comment '意向课程, 课程id',
+    degree      tinyint unsigned comment '学历, 1:高中、2:中专、3:大专、4:本科、5:硕士、6:博士、7:其他',
+    job_status  tinyint unsigned comment '在职情况, 1: 在职, 0: 离职',
+    channel     tinyint unsigned not null comment '渠道来源，1:线上活动, 2:推广介绍',
+    remark      varchar(50) comment '备注',
+    status      tinyint unsigned not null default '1' comment '商机状态，1:待分配, 2:待跟进, 3:跟进中, 4:回收, 5:转客户',
+    user_id     int unsigned comment '归属人id，关联用户id',
+    clue_id     int unsigned comment '归属线索id',
+    next_time   datetime comment '下次跟进时间',
+    create_time datetime         not null comment '创建时间',
+    update_time datetime         not null comment '修改时间'
+) comment '商机表';
+
+-- 商机跟进记录表
+create table business_track_record
+(
+    id           int unsigned primary key auto_increment comment '跟进记录id, 主键',
+    business_id  int unsigned     not null comment '商机id，关联商机id',
+    user_id      int unsigned     not null comment '跟进人id，关联用户id',
+    track_status tinyint unsigned not null comment '跟进状态, 1:接通, 2:拒绝, 3:无人接听',
+    key_items    varchar(50) comment '沟通重点',
+    next_time    datetime comment '下次跟进时间',
+    record       varchar(50) comment '沟通纪要',
+    create_time  datetime         not null comment '创建时间'
+) comment '商机跟进记录表';

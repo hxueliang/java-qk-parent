@@ -7,11 +7,14 @@ import com.hxl.common.PageBean;
 import com.hxl.dto.ClueDTO;
 import com.hxl.dto.ClueFalseDTO;
 import com.hxl.mapper.ClueMapper;
+import com.hxl.pojo.Business;
 import com.hxl.pojo.Clue;
 import com.hxl.pojo.ClueTrackRecord;
+import com.hxl.service.BusinessService;
 import com.hxl.service.ClueService;
 import com.hxl.service.ClueTrackRecordService;
 import io.micrometer.common.util.StringUtils;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -97,5 +100,27 @@ public class ClueServiceImpl extends ServiceImpl<ClueMapper, Clue> implements Cl
                 .type(0)
                 .build();
         clueTrackRecordService.save(ctr);
+    }
+
+    @Autowired
+    private BusinessService businessService;
+
+    @Override
+    public void toBusiness(Integer id) {
+        Clue clue = getById(id);
+        clue.setStatus(5);
+        saveOrUpdate(clue);
+
+        Business business = new Business();
+        // 从参数1对象中拷贝属性到参数2对象中，仅限拷贝名字相同类型的属性
+        BeanUtils.copyProperties(clue, business);
+        // 新建商机与线索，属性名相同，值不一致的字段重新设置
+        business.setId(null);
+        business.setStatus(1);
+        business.setUserId(null);
+        business.setClueId(id);
+        business.setNextTime(null);
+        // 其余商机特有，新建时不确定的字段使用默认值，不用额外赋值
+        businessService.save(business);
     }
 }

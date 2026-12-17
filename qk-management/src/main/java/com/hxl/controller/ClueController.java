@@ -104,4 +104,19 @@ public class ClueController {
 
         return Result.ok("设置虚假线索成功");
     }
+
+    /**
+     * 转换为商机
+     *
+     * @param id 线索ID
+     * @return 操作结果
+     */
+    @PutMapping("/toBusiness/{id}")
+    public Result toBusiness(@PathVariable Integer id) {
+        log.info("转换为商机, 参数: {}", id);
+
+        clueService.toBusiness(id);
+
+        return Result.ok("转换为商机成功");
+    }
 }

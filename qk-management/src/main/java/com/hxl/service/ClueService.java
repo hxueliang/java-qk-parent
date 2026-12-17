@@ -21,4 +21,7 @@ public interface ClueService extends IService<Clue> {
 
     @Transactional(rollbackFor = Exception.class)
     void falseClue(Integer id, ClueFalseDTO clueFalseDTO);
+
+    @Transactional(rollbackFor = Exception.class)
+    void toBusiness(Integer id);
 }
