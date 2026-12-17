@@ -65,6 +65,21 @@ public class UserController {
     }
 
     /**
+     * 修改用户
+     *
+     * @param user 用户对象
+     * @return 修改结果
+     */
+    @PutMapping
+    public Result update(@RequestBody User user) {
+        log.info("修改用户, 参数: {}", user);
+
+        userService.saveOrUpdate(user);
+
+        return Result.ok("修改成功", null);
+    }
+
+    /**
      * 根据id查询用户详情
      *
      * @param id 用户id
