@@ -119,4 +119,19 @@ public class ClueController {
 
         return Result.ok("转换为商机成功");
     }
+
+    /**
+     * 查询线索池
+     *
+     * @param clueDTO 线索查询条件
+     * @return 查询结果
+     */
+    @GetMapping("/pool")
+    public Result pool(ClueDTO clueDTO) {
+        log.info("查询线索池, 参数: {}", clueDTO);
+
+        PageBean pb = clueService.pool(clueDTO);
+
+        return Result.ok("查询成功", pb);
+    }
 }

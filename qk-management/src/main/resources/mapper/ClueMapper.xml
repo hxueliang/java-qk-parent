@@ -74,4 +74,22 @@
                  left join user on ctr.user_id = user.id
         where clue.id = #{id}
     </select>
+
+    <select id="pool" resultType="com.hxl.pojo.Clue">
+        select clue.*, activity.name as activityName
+        from clue
+        left join activity on clue.activity_id = activity.id
+        <where>
+            <if test="clueDTO.clueId != null">
+                clue.id = #{clueDTO.clueId}
+            </if>
+            <if test="clueDTO.phone != null and clueDTO.phone != ''">
+                and clue.phone like concat('%', #{clueDTO.phone}, '%')
+            </if>
+            <if test="clueDTO.channel != null">
+                and clue.channel = #{clueDTO.channel}
+            </if>
+        </where>
+        order by clue.update_time desc
+    </select>
 </mapper>

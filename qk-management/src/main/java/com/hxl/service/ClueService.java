@@ -24,4 +24,6 @@ public interface ClueService extends IService<Clue> {
 
     @Transactional(rollbackFor = Exception.class)
     void toBusiness(Integer id);
+
+    PageBean pool(ClueDTO clueDTO);
 }

@@ -39,4 +39,6 @@ public class Clue {
     private List<ClueTrackRecord> trackRecords; // 跟进记录
     @TableField(exist = false)
     private String record; // 跟进记录
+    @TableField(exist = false)
+    private String activityName; // 活动名称
 }

@@ -11,4 +11,6 @@ public interface ClueMapper extends BaseMapper<Clue> {
     Page<Clue> findByPageCondition(Page<Clue> page, ClueDTO clueDTO);
 
     Clue findById(Integer id);
+
+    Page<Clue> pool(Page<Clue> page, ClueDTO clueDTO);
 }

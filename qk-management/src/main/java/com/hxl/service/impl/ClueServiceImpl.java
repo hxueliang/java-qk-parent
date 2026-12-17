@@ -123,4 +123,12 @@ public class ClueServiceImpl extends ServiceImpl<ClueMapper, Clue> implements Cl
         // 其余商机特有，新建时不确定的字段使用默认值，不用额外赋值
         businessService.save(business);
     }
+
+
+    @Override
+    public PageBean pool(ClueDTO clueDTO) {
+        Page p = new Page(clueDTO.getPage(), clueDTO.getPageSize());
+        clueMapper.pool(p, clueDTO);
+        return new PageBean(p.getTotal(), p.getRecords());
+    }
 }
