@@ -3,6 +3,7 @@ package com.hxl.controller;
 import com.hxl.common.PageBean;
 import com.hxl.common.Result;
 import com.hxl.dto.ClueDTO;
+import com.hxl.dto.ClueFalseDTO;
 import com.hxl.pojo.Clue;
 import com.hxl.service.ClueService;
 import lombok.extern.slf4j.Slf4j;
@@ -86,5 +87,21 @@ public class ClueController {
         clueService.follow(clue);
 
         return Result.ok("跟进成功");
+    }
+
+    /**
+     * 虚假线索
+     *
+     * @param id           线索ID
+     * @param clueFalseDTO 虚假线索DTO
+     * @return 操作结果
+     */
+    @PutMapping("/false/{id}")
+    public Result falseClue(@PathVariable Integer id, @RequestBody ClueFalseDTO clueFalseDTO) {
+        log.info("虚假线索, 参数: {}", id, clueFalseDTO);
+
+        clueService.falseClue(id, clueFalseDTO);
+
+        return Result.ok("设置虚假线索成功");
     }
 }

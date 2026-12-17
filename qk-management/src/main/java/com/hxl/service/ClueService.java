@@ -3,6 +3,7 @@ package com.hxl.service;
 import com.baomidou.mybatisplus.spring.service.IService;
 import com.hxl.common.PageBean;
 import com.hxl.dto.ClueDTO;
+import com.hxl.dto.ClueFalseDTO;
 import com.hxl.pojo.Clue;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,4 +18,7 @@ public interface ClueService extends IService<Clue> {
 
     @Transactional(rollbackFor = Exception.class)
     void follow(Clue clue);
+
+    @Transactional(rollbackFor = Exception.class)
+    void falseClue(Integer id, ClueFalseDTO clueFalseDTO);
 }

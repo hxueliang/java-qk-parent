@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.hxl.common.PageBean;
 import com.hxl.dto.ClueDTO;
+import com.hxl.dto.ClueFalseDTO;
 import com.hxl.mapper.ClueMapper;
 import com.hxl.pojo.Clue;
 import com.hxl.pojo.ClueTrackRecord;
@@ -77,6 +78,23 @@ public class ClueServiceImpl extends ServiceImpl<ClueMapper, Clue> implements Cl
                 .record(clue.getRecord())
                 .nextTime(clue.getNextTime())
                 .type(1)
+                .build();
+        clueTrackRecordService.save(ctr);
+    }
+
+    @Override
+    public void falseClue(Integer id, ClueFalseDTO clueFalseDTO) {
+        Clue clue = getById(id);
+        clue.setStatus(4);
+        saveOrUpdate(clue);
+
+        // 添加跟进记录
+        ClueTrackRecord ctr = ClueTrackRecord.builder()
+                .clueId(clue.getId())
+                .userId(clue.getUserId()) // 待定
+                .record(clueFalseDTO.getRemark())
+                .falseReason(clueFalseDTO.getReason())
+                .type(0)
                 .build();
         clueTrackRecordService.save(ctr);
     }
